@@ -1,0 +1,134 @@
+/* Lantern Drift shell: full-window canvas, centred glass panels. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1020;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f8fafc;
+}
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+#ui {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  pointer-events: none;
+}
+.panel {
+  pointer-events: auto;
+  width: min(880px, 96vw);
+  max-height: 96vh;
+  overflow: auto;
+  text-align: center;
+  background: rgba(10, 18, 34, 0.88);
+  border: 2px solid rgba(255, 209, 102, 0.55);
+  border-radius: 24px;
+  padding: 26px 34px 30px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+.lanterns { font-size: 30px; letter-spacing: 14px; }
+h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #ffd166;
+  text-shadow: 0 3px 0 #92400e, 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.sub { margin: 0 auto 18px; max-width: 640px; color: #e2e8f0; font-size: 18px; line-height: 1.45; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.card {
+  text-align: left;
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+  border: 2px solid rgba(148, 163, 184, 0.4);
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font: inherit;
+}
+.card strong { font-size: 20px; color: #ffd166; }
+.card span { color: #cbd5e1; line-height: 1.4; font-size: 15px; }
+.card em { color: #7dd3fc; font-style: normal; font-size: 13px; font-weight: 700; }
+.card:hover { border-color: #ffd166; transform: translateY(-2px); }
+.card.selected { border-color: #ffb703; background: rgba(120, 72, 10, 0.55); }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.paint-row { color: #cbd5e1; font-size: 16px; }
+.paint {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+}
+.paint.selected { border-color: #fff; outline: 3px solid #ffb703; }
+button {
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  color: #f8fafc;
+  background: rgba(51, 65, 85, 0.95);
+  border: 2px solid rgba(148, 163, 184, 0.55);
+  border-radius: 999px;
+  padding: 12px 26px;
+  cursor: pointer;
+}
+button:hover { border-color: #ffd166; }
+button.primary {
+  background: linear-gradient(180deg, #ffb703, #f59e0b);
+  color: #451a03;
+  border-color: #fde68a;
+}
+button.big { font-size: 24px; padding: 16px 46px; margin-top: 4px; }
+.hint { color: #a8b6c8; font-size: 15px; line-height: 1.55; margin: 12px auto 0; max-width: 720px; }
+.hint b { color: #ffd166; }
+.results table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 16px;
+  font-size: 18px;
+}
+.results th, .results td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  text-align: left;
+}
+.results th { color: #ffd166; }
+.results tr.you { background: rgba(255, 183, 3, 0.18); font-weight: 800; }
+.dot {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: -2px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr; }
+  .panel { padding: 18px; }
+}
